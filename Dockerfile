@@ -10,7 +10,7 @@
 # 2026-11-24) so a rebuild of this Dockerfile is reproducible.
 
 # --- builder: hashed, locked dependencies into a venv, then the app wheel ----
-FROM python:3.11-slim@sha256:61e01f72680f86a5279ad510818ab7b2ee9f049822589d4e34e33e044360356c AS builder
+FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS builder
 
 ENV PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
@@ -32,7 +32,7 @@ RUN pip install --no-deps . \
     && pip uninstall -y setuptools
 
 # --- runtime: venv + container tooling only, non-root ------------------------
-FROM python:3.11-slim@sha256:61e01f72680f86a5279ad510818ab7b2ee9f049822589d4e34e33e044360356c
+FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
 
 ARG VERSION=0.1.0
 LABEL io.modelcontextprotocol.server.name="io.github.zexy2/izmir-mcp" \
