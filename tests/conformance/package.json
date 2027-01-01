@@ -2,6 +2,6 @@
   "name": "izmir-mcp-conformance",
   "private": true,
   "devDependencies": {
-    "@modelcontextprotocol/conformance": "0.1.16"
+    "@modelcontextprotocol/conformance": "0.2.0"
   }
 }
